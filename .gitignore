@@ -1,0 +1,6 @@
+build/
+project_171/
+.vscode/
+.DS_Store
+*.swp
+*.wav
