@@ -1,0 +1,8 @@
+#N canvas 878 373 450 271 12;
+#X obj 137 45 noise~;
+#X obj 137 69 snapshot~;
+#X obj 66 32 loadbang;
+#X floatatom 139 113 5 0 0 0 - - - 0;
+#X connect 0 0 1 0;
+#X connect 1 0 3 0;
+#X connect 2 0 1 0;

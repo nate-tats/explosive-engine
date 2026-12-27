@@ -1,0 +1,15 @@
+#N canvas 13 444 792 554 12;
+#X obj 73 72 f 0;
+#X floatatom 73 126 5 0 0 0 - - - 0;
+#X obj 152 99 + 1;
+#X obj 73 154 outlet;
+#X obj 50 40 inlet;
+#X obj 104 40 inlet;
+#X obj 73 99 mod \$1;
+#X connect 0 0 6 0;
+#X connect 1 0 2 0;
+#X connect 1 0 3 0;
+#X connect 2 0 0 1;
+#X connect 4 0 0 0;
+#X connect 5 0 0 1;
+#X connect 6 0 1 0;
