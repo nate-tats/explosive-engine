@@ -13,3 +13,13 @@ One function upon message input should:
 2. Feed these to the oscillator bank.
 
 Another function when a buffer is needed, should force each oscillator to add to a shared output buffer in order. This seems optimal.
+
+## Markov logic - translating myMarkov.pd
+
+The pseudo Markov Chain has 48 states - four chord qualities combined with twelve chord roots. The next chord depends only on the quality of the current chord, giving a 4 x 48 transition matrix. For now let's make this transition matrix constant.
+Let's write a function get_next_state that uses std::random and the matrix to give the next chord (int between 0 and 47);
+Another function needs to take that output and calculate frequency values for the chords.
+
+A separate object should be a ChordPlayer. It owns an oscillator for each note, and has a method that processes a block.
+
+The master object should hold everything and manage the timing of chord movement (random for now).
