@@ -22,3 +22,8 @@ target_include_directories(miniaudio SYSTEM PUBLIC third-party/miniaudio)
 
 add_executable(sine_file apps/sine_file.cpp)
 target_link_libraries(sine_file PRIVATE engine miniaudio dev-flags)
+
+add_executable(markov_chords_file apps/markov_chords_file.cpp)
+target_link_libraries(markov_chords_file PRIVATE engine markov-chords miniaudio dev-flags)
+
+# Build: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
