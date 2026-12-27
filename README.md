@@ -21,5 +21,12 @@ Let's write a function get_next_state that uses std::random and the matrix to gi
 Another function needs to take that output and calculate frequency values for the chords.
 
 A separate object should be a ChordPlayer. It owns an oscillator for each note, and has a method that processes a block.
+I will implement this as an std::array of Oscillators with a constant size. Another method (prepare) needs to take in a vector of frequencies, assign to oscillators accordingly, and keep the number so that it does not call the process method of other inactive oscillators.
 
 The master object should hold everything and manage the timing of chord movement (random for now).
+
+## CMake
+
+I am learning about how to use CMake for the first time, it is quite interesting.
+Basically you include target libraries and executables, and specify the source files, where to look for include headers, which libraries to link, and other fun compiling/linking options.
+The big point to remember at least for me is PRIVATE vs PUBLIC. Making a target configuration PUBLIC passes it on to all other targets that link to it. From there one should be able to reason out the rest of the syntax.
