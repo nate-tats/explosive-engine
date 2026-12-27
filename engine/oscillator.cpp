@@ -1,8 +1,8 @@
+#include <algorithm>
+#include <cmath>
+#include <span>
 #include "oscillator.h"
 #include "wavetable.h"
-#include <cmath>
-#include <algorithm>
-#include <span>
 
 namespace ExplosiveEngine {
 
@@ -25,7 +25,7 @@ void Oscillator::set_wavetable(const Wavetable* wt) {
 
 void Oscillator::set_phase(double phase) {
     phase_ = phase - std::floor(phase);     // move into [0, 1)
-    phase_ -= static_cast<int>(phase_);     // rounding to 1
+    phase_ -= static_cast<int>(phase_);     // edge case rounding to 1
 }
 
 void Oscillator::set_sample_rate(float sample_rate) {

@@ -1,8 +1,7 @@
-#include <iostream>
 #include <algorithm>
-#include <vector>
+#include <iostream>
 #include <span>
-
+#include <vector>
 #include "engine/wavetable.h"
 #include "engine/oscillator.h"
 #include <miniaudio.h>
@@ -24,8 +23,9 @@ int main(int argc, char** argv) {
     std::size_t num_samples = static_cast<std::size_t>(sample_rate * duration);
    
     // setup output stream
-    ma_encoder_config config = ma_encoder_config_init(ma_encoding_format_wav, ma_format_f32, 1, sample_rate);
     ma_encoder encoder;
+    ma_encoder_config config = ma_encoder_config_init(  ma_encoding_format_wav, ma_format_f32,
+                                                        1, static_cast<unsigned>(sample_rate));
     
     if (ma_encoder_init_file("out.wav", &config, &encoder) != MA_SUCCESS) { 
         std::cout << "Failed to initialize output file.\n";
@@ -48,6 +48,6 @@ int main(int argc, char** argv) {
         ma_encoder_write_pcm_frames(&encoder, block.data(), length, nullptr);
     }
 
-    ma_encoder_uninit(&encoder); // close file
+    ma_encoder_uninit(&encoder);    // close file
     return 0;
 }
