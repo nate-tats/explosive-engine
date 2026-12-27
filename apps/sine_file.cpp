@@ -9,7 +9,7 @@
 
 int main(int argc, char** argv) {
 
-    // init params
+    // initialize params
     float sample_rate = 48000.0f;
     std::size_t block_size = 64;
     std::size_t table_size = 2049;
@@ -32,14 +32,16 @@ int main(int argc, char** argv) {
         return -1;
     }
 
-    // init wt, osc, buffer
+    // initialize wt, osc, buffer
     ExplosiveEngine::Wavetable wt(table_size, ExplosiveEngine::Shape::sine);
     ExplosiveEngine::Oscillator osc(&wt, sample_rate);
     osc.set_freq(freq);
     osc.set_amplitude(amplitude);
     std::vector<float> buffer(block_size);
 
-    for(std::size_t i = 0; i < num_samples; i += block_size) { // something
+    // process blocks until done
+    for(std::size_t i = 0; i < num_samples; i += block_size) {
+        std::ranges::fill(buffer, 0);
         std::size_t length = std::min(block_size, num_samples - i);
         std::span<float> block(buffer.data(), length);
         osc.process(block);
