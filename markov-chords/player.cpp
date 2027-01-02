@@ -3,36 +3,31 @@
 #include <span>
 #include <vector>
 #include "engine/oscillator.h"
-#include "player.h"
+#include "markov-chords/player.h"
 
 namespace ExplosiveEngine {
 
-ChordPlayer::ChordPlayer(int num_oscs, const Wavetable* wt, float sample_rate) {
+ChordPlayer::ChordPlayer(const Wavetable* wt, int num_oscs, float sample_rate) {
     for (int i = 0; i < num_oscs; i++) {
         osc_bank_.emplace_back(wt, sample_rate);
     }
     my_voicings();  // if voicings become dynamic/more complex, this should become its own object
 }
 
+int ChordPlayer::get_chord() {
+    return chord_;
+}
+
 // chord is from 0 to 47, as in MarkovChain
 void ChordPlayer::set_chord(int chord) {
+    chord_ = chord;
     if (num_active_ != voicing_[chord].size()) {   // adjust gains if needed 
         num_active_ = std::min(voicing_[chord].size(), osc_bank_.size());
-        set_gain(gain_);
+        balance_gain();
     }
     for (std::size_t i = 0; i < num_active_; i++) {
         float freq = midi_to_freq(voicing_[chord][i]);
         osc_bank_[i].set_freq(freq);
-    }
-}
-
-// assumes osc freqs are sorted in ascending order
-void ChordPlayer::set_gain(float gain) {
-    gain_ = gain;
-    for (std::size_t i = 0; i < num_active_; i++) {
-        float x =   std::log(0.5f) * static_cast<float>(i) /
-                    std::max(static_cast<float>(num_active_ - 1), 1.0f);
-        osc_bank_[i].set_amplitude(gain_ * std::exp(x));
     }
 }
 
@@ -47,7 +42,16 @@ void ChordPlayer::process(std::span<float> block) {
 }
 
 float ChordPlayer::midi_to_freq(int midi) {
-    return 440.0f * static_cast<float>(std::pow(2, (static_cast<float>(midi) - 69.0f) / 12));
+    return 440.0f * static_cast<float>(std::pow(2, (static_cast<float>(midi - 69) / 12)));
+}
+
+// assumes osc freqs are sorted in ascending order
+void ChordPlayer::balance_gain() {
+    for (std::size_t i = 0; i < num_active_; i++) {
+        float x =   std::log(0.5f) * static_cast<float>(i) /
+                    std::max(static_cast<float>(num_active_ - 1), 1.0f);
+        osc_bank_[i].set_amplitude(std::exp(x));
+    }
 }
 
 // base voicings: 1-3-7-9-5 is used for roots 0-3, 10-11; 1-7-3-5-9 is used for the rest
@@ -66,11 +70,10 @@ void ChordPlayer::my_voicings() {
             bv[1][2]++; bv[1][3]++; bv[1][4]++;
         }
         for (int root = 0; root < 12; root++) {
-            int type = (root >= 4 && root <= 10);
-            std::vector<int> v = bv[type];                  // choose + pitch up/down
-            int offset = -12 * (root == 10 || root == 11);
+            int type = (root >= 4 && root <= 9);
+            std::vector<int> v = bv[type];                  // choose, then pitch up/down
             for (auto &n : v)
-                n += root + offset;
+                n += root - 12 * (root == 10 || root == 11);
             voicing_.push_back(v);
         }
     }

@@ -8,8 +8,10 @@ namespace ExplosiveEngine {
 class MarkovChain {
     public:
         MarkovChain();
-        int step();
         void seed(std::uint32_t seed);
+        int step();
+        int get_cur();
+  
 
     private:
         void my_transition();

@@ -2,13 +2,19 @@
 #include <cstdint>
 #include <random>
 #include <vector>
-#include "chain.h"
+#include "markov-chords/chain.h"
 
 namespace ExplosiveEngine {
 
 MarkovChain::MarkovChain() {
     rng.seed((std::random_device{}()));
     my_transition();
+}
+
+// seed and reset chain
+void MarkovChain::seed(std::uint32_t seed) {
+    rng.seed((seed));
+    cur = -1;
 }
 
 int MarkovChain::step() {
@@ -20,10 +26,8 @@ int MarkovChain::step() {
     return cur;
 }
 
-// seed and reset chain
-void MarkovChain::seed(std::uint32_t seed) {
-    rng.seed((seed));
-    cur = -1;
+int MarkovChain::get_cur() {
+    return cur;
 }
 
 // my transition matrix
