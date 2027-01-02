@@ -1,35 +1,18 @@
 #include <algorithm>
 #include <cmath>
 #include <span>
-#include "oscillator.h"
-#include "wavetable.h"
+#include "engine/oscillator.h"
+#include "engine/wavetable.h"
 
 namespace ExplosiveEngine {
-
-// *wt_ cannot be modified; get_wavetable() does not modify wt_
-const Wavetable* Oscillator::get_wavetable() const { 
-    return wt_;
-}
-
-float Oscillator::get_freq() const {
-    return freq_;
-}
-
-float Oscillator::get_amplitude() const {
-    return amplitude_;
-}
 
 void Oscillator::set_wavetable(const Wavetable* wt) {
     wt_ = wt;
 }
 
-void Oscillator::set_phase(double phase) {
+void Oscillator::set_phase(double phase) {  // best to use double precision for phase
     phase_ = phase - std::floor(phase);     // move into [0, 1)
     phase_ -= static_cast<int>(phase_);     // edge case rounding to 1
-}
-
-void Oscillator::set_sample_rate(float sample_rate) {
-    sample_rate_ = sample_rate;
 }
 
 void Oscillator::set_freq(float freq) {

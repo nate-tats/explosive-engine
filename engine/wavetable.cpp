@@ -11,21 +11,13 @@ Wavetable::Wavetable(std::size_t size, Shape shape) {
     table_.assign(std::max(size, static_cast<std::size_t>(2)), 0.0f);
     shape_ = shape;
 
-    switch(shape_) {
+    switch(shape) {
         case Shape::sine:
             for (unsigned i = 0; i < table_.size(); i++)
                 table_[i] = static_cast<float>(std::sin(2*std::numbers::pi *
                             i / static_cast<double>(table_.size()-1)));
             break;
     }
-}
-
-std::size_t Wavetable::get_size() const {
-    return table_.size();
-}
-
-Shape Wavetable::get_shape() const {
-    return shape_;
 }
 
 // read wavetable with linear interpolation
