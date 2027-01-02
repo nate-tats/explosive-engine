@@ -12,7 +12,7 @@ class Ramp {
 
     private:
         float sample_rate_;
-        float target_;
+        float target_ = 0;
         float current_ = 0;
         float increment_;
         int steps_remaining_ = 0;
